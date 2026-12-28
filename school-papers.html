@@ -1,257 +1,365 @@
-<!-- Filter Buttons (Class & Exam Type) -->
-<div class="filter-bar">
-  <div class="filter-group">
-    <span>कक्षा (Class):</span>
-    <button class="filter-btn active" data-filter-class="all">सभी (All)</button>
-    <button class="filter-btn" data-filter-class="9">Class 9</button>
-    <button class="filter-btn" data-filter-class="10">Class 10</button>
-    <button class="filter-btn" data-filter-class="11">Class 11</button>
-    <button class="filter-btn" data-filter-class="12">Class 12</button>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP Board Model Papers & Solutions (Class 9–12)</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181c24;
+      --surface-hover: #202530;
+      --gold: #d4af37;
+      --gold-hover: #e5c158;
+      --text: #f3f4f6;
+      --muted: #b3b9c5;
+      --border: #2a3140;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: 20px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    header h1 {
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-group span {
+      font-weight: 600;
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-right: 4px;
+      min-width: 110px;
+    }
+
+    .filter-btn {
+      padding: 7px 13px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--text);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+    }
+
+    .papers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .paper-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .paper-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: var(--surface-hover);
+    }
+
+    .paper-card.hidden {
+      display: none;
+    }
+
+    .paper-card h3 {
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    .paper-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #000;
+      border: 1px solid var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>UP Board Question Papers & Solutions (2027)</h1>
+      <p>Class 9, 10, 11 aur 12 — अर्धवार्षिक (Half-Yearly) aur वार्षिक (Annual) sabhi subjects ke paper</p>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span>कक्षा (Class):</span>
+        <button class="filter-btn active" data-filter-class="all">सभी (All)</button>
+        <button class="filter-btn" data-filter-class="9">Class 9</button>
+        <button class="filter-btn" data-filter-class="10">Class 10</button>
+        <button class="filter-btn" data-filter-class="11">Class 11</button>
+        <button class="filter-btn" data-filter-class="12">Class 12</button>
+      </div>
+
+      <div class="filter-group">
+        <span>परीक्षा (Exam):</span>
+        <button class="filter-btn active" data-filter-exam="all">सभी (All)</button>
+        <button class="filter-btn" data-filter-exam="half-yearly">अर्धवार्षिक (Half-Yearly)</button>
+        <button class="filter-btn" data-filter-exam="annual">वार्षिक (Annual)</button>
+      </div>
+
+      <div class="filter-group">
+        <span>विषय (Subject):</span>
+        <button class="filter-btn active" data-filter-subject="all">सभी (All)</button>
+        <button class="filter-btn" data-filter-subject="Hindi">हिन्दी (Hindi)</button>
+        <button class="filter-btn" data-filter-subject="English">अंग्रेज़ी (English)</button>
+        <button class="filter-btn" data-filter-subject="Maths">गणित (Maths)</button>
+        <button class="filter-btn" data-filter-subject="Science">विज्ञान (Science)</button>
+        <button class="filter-btn" data-filter-subject="Social Science">सामाजिक विज्ञान (S.St)</button>
+        <button class="filter-btn" data-filter-subject="Sanskrit">संस्कृत (Sanskrit)</button>
+        <button class="filter-btn" data-filter-subject="Physics">भौतिक विज्ञान (Physics)</button>
+        <button class="filter-btn" data-filter-subject="Chemistry">रसायन विज्ञान (Chemistry)</button>
+        <button class="filter-btn" data-filter-subject="Biology">जीव विज्ञान (Biology)</button>
+      </div>
+    </div>
+
+    <!-- Papers Container -->
+    <div class="papers-grid" id="papersGrid"></div>
   </div>
 
-  <div class="filter-group">
-    <span>परीक्षा (Exam):</span>
-    <button class="filter-btn active" data-filter-exam="all">सभी (All)</button>
-    <button class="filter-btn" data-filter-exam="half-yearly">अर्धवार्षिक (Half-Yearly)</button>
-    <button class="filter-btn" data-filter-exam="annual">वार्षिक (Annual)</button>
-  </div>
-</div>
+  <script>
+    const subjectsByClass = {
+      "9": ["Hindi", "English", "Maths", "Science", "Social Science", "Sanskrit"],
+      "10": ["Hindi", "English", "Maths", "Science", "Social Science", "Sanskrit"],
+      "11": ["Hindi", "English", "Physics", "Chemistry", "Biology", "Maths"],
+      "12": ["Hindi", "English", "Physics", "Chemistry", "Biology", "Maths"]
+    };
 
-<!-- Papers Container -->
-<div class="papers-grid" id="papersGrid">
+    const subjectNamesHi = {
+      "Hindi": "हिन्दी",
+      "English": "अंग्रेज़ी",
+      "Maths": "गणित",
+      "Science": "विज्ञान",
+      "Social Science": "सामाजिक विज्ञान",
+      "Sanskrit": "संस्कृत",
+      "Physics": "भौतिक विज्ञान",
+      "Chemistry": "रसायन विज्ञान",
+      "Biology": "जीव विज्ञान"
+    };
 
-  <!-- ==================== CLASS 9 ==================== -->
-  <!-- Class 9: Annual (आपकी पहले से अपलोड की गई PDF) -->
-  <div class="paper-card"
-       data-class="9"
-       data-exam="annual"
-       data-board="UP Board"
-       data-year="2027"
-       data-subject="Hindi">
-    <h3>Class 9 – Hindi</h3>
-    <p>
-      बोर्ड: UP Board | Board: UP Board<br>
-      परीक्षा: वार्षिक परीक्षा | Annual Exam<br>
-      वर्ष: 2027 | Year: 2027<br>
-      विषय: हिन्दी | Subject: Hindi<br>
-      सामग्री: संपूर्ण हल | Complete Solutions
-    </p>
-    <a class="btn btn-gold" href="pdf/class-9-hindi-annual-2027-solutions.pdf" target="_blank">📖 View PDF</a>
-    <a class="btn btn-outline" href="pdf/class-9-hindi-annual-2027-solutions.pdf" download>⬇ Download PDF</a>
-  </div>
+    const exams = [
+      { key: "annual", labelHi: "वार्षिक परीक्षा", labelEn: "Annual Exam" },
+      { key: "half-yearly", labelHi: "अर्धवार्षिक परीक्षा", labelEn: "Half-Yearly Exam" }
+    ];
 
-  <!-- Class 9: Half-Yearly -->
-  <div class="paper-card"
-       data-class="9"
-       data-exam="half-yearly"
-       data-board="UP Board"
-       data-year="2027"
-       data-subject="Hindi">
-    <h3>Class 9 – Hindi</h3>
-    <p>
-      बोर्ड: UP Board | Board: UP Board<br>
-      परीक्षा: अर्धवार्षिक परीक्षा | Half-Yearly Exam<br>
-      वर्ष: 2027 | Year: 2027<br>
-      विषय: हिन्दी | Subject: Hindi<br>
-      सामग्री: संपूर्ण हल | Complete Solutions
-    </p>
-    <a class="btn btn-gold" href="pdf/class-9-hindi-half-yearly-2027-solutions.pdf" target="_blank">📖 View PDF</a>
-    <a class="btn btn-outline" href="pdf/class-9-hindi-half-yearly-2027-solutions.pdf" download>⬇ Download PDF</a>
-  </div>
+    // Apni uploaded PDFs ke exact link yahan add karein
+    const customPdfLinks = {
+      "9-Hindi-annual": "pdf/class-9-hindi-annual-2027-solutions.pdf"
+      // Example:
+      // "10-Science-half-yearly": "pdf/class-10-science-half-yearly-2027.pdf"
+    };
 
-  <!-- ==================== CLASS 10 ==================== -->
-  <!-- Class 10: Annual -->
-  <div class="paper-card"
-       data-class="10"
-       data-exam="annual"
-       data-board="UP Board"
-       data-year="2027"
-       data-subject="Hindi">
-    <h3>Class 10 – Hindi</h3>
-    <p>
-      बोर्ड: UP Board | Board: UP Board<br>
-      परीक्षा: वार्षिक परीक्षा | Annual Exam<br>
-      वर्ष: 2027 | Year: 2027<br>
-      विषय: हिन्दी | Subject: Hindi<br>
-      सामग्री: संपूर्ण हल | Complete Solutions
-    </p>
-    <a class="btn btn-gold" href="pdf/class-10-hindi-annual-2027-solutions.pdf" target="_blank">📖 View PDF</a>
-    <a class="btn btn-outline" href="pdf/class-10-hindi-annual-2027-solutions.pdf" download>⬇ Download PDF</a>
-  </div>
+    const papersGrid = document.getElementById("papersGrid");
 
-  <!-- Class 10: Half-Yearly -->
-  <div class="paper-card"
-       data-class="10"
-       data-exam="half-yearly"
-       data-board="UP Board"
-       data-year="2027"
-       data-subject="Hindi">
-    <h3>Class 10 – Hindi</h3>
-    <p>
-      बोर्ड: UP Board | Board: UP Board<br>
-      परीक्षा: अर्धवार्षिक परीक्षा | Half-Yearly Exam<br>
-      वर्ष: 2027 | Year: 2027<br>
-      विषय: हिन्दी | Subject: Hindi<br>
-      सामग्री: संपूर्ण हल | Complete Solutions
-    </p>
-    <a class="btn btn-gold" href="pdf/class-10-hindi-half-yearly-2027-solutions.pdf" target="_blank">📖 View PDF</a>
-    <a class="btn btn-outline" href="pdf/class-10-hindi-half-yearly-2027-solutions.pdf" download>⬇ Download PDF</a>
-  </div>
+    function buildCards() {
+      let html = "";
+      Object.keys(subjectsByClass).forEach(cls => {
+        subjectsByClass[cls].forEach(sub => {
+          exams.forEach(exam => {
+            const slug = sub.toLowerCase().replace(/\s+/g, "-");
+            const key = `${cls}-${sub}-${exam.key}`;
+            const pdfUrl = customPdfLinks[key] || `pdf/class-${cls}-${slug}-${exam.key}-2027-solutions.pdf`;
 
-  <!-- ==================== CLASS 11 ==================== -->
-  <!-- Class 11: Annual -->
-  <div class="paper-card"
-       data-class="11"
-       data-exam="annual"
-       data-board="UP Board"
-       data-year="2027"
-       data-subject="Hindi">
-    <h3>Class 11 – Hindi</h3>
-    <p>
-      बोर्ड: UP Board | Board: UP Board<br>
-      परीक्षा: वार्षिक परीक्षा | Annual Exam<br>
-      वर्ष: 2027 | Year: 2027<br>
-      विषय: हिन्दी | Subject: Hindi<br>
-      सामग्री: संपूर्ण हल | Complete Solutions
-    </p>
-    <a class="btn btn-gold" href="pdf/class-11-hindi-annual-2027-solutions.pdf" target="_blank">📖 View PDF</a>
-    <a class="btn btn-outline" href="pdf/class-11-hindi-annual-2027-solutions.pdf" download>⬇ Download PDF</a>
-  </div>
+            html += `
+              <div class="paper-card"
+                   data-class="${cls}"
+                   data-exam="${exam.key}"
+                   data-board="UP Board"
+                   data-year="2027"
+                   data-subject="${sub}">
+                <h3>Class ${cls} – ${sub}</h3>
+                <p>
+                  बोर्ड: UP Board | Board: UP Board<br>
+                  परीक्षा: ${exam.labelHi} | ${exam.labelEn}<br>
+                  वर्ष: 2027 | Year: 2027<br>
+                  विषय: ${subjectNamesHi[sub]} | Subject: ${sub}<br>
+                  सामग्री: संपूर्ण हल | Complete Solutions
+                </p>
+                <div class="btn-row">
+                  <a class="btn btn-gold" href="${pdfUrl}" target="_blank" rel="noopener">📖 View PDF</a>
+                  <a class="btn btn-outline" href="${pdfUrl}" download>⬇ Download PDF</a>
+                </div>
+              </div>
+            `;
+          });
+        });
+      });
 
-  <!-- Class 11: Half-Yearly -->
-  <div class="paper-card"
-       data-class="11"
-       data-exam="half-yearly"
-       data-board="UP Board"
-       data-year="2027"
-       data-subject="Hindi">
-    <h3>Class 11 – Hindi</h3>
-    <p>
-      बोर्ड: UP Board | Board: UP Board<br>
-      परीक्षा: अर्धवार्षिक परीक्षा | Half-Yearly Exam<br>
-      वर्ष: 2027 | Year: 2027<br>
-      विषय: हिन्दी | Subject: Hindi<br>
-      सामग्री: संपूर्ण हल | Complete Solutions
-    </p>
-    <a class="btn btn-gold" href="pdf/class-11-hindi-half-yearly-2027-solutions.pdf" target="_blank">📖 View PDF</a>
-    <a class="btn btn-outline" href="pdf/class-11-hindi-half-yearly-2027-solutions.pdf" download>⬇ Download PDF</a>
-  </div>
+      html += `<div class="no-results" id="noResults" style="display:none;">इस फ़िल्टर के लिए कोई पेपर उपलब्ध नहीं है।</div>`;
+      papersGrid.innerHTML = html;
+    }
 
-  <!-- ==================== CLASS 12 ==================== -->
-  <!-- Class 12: Annual -->
-  <div class="paper-card"
-       data-class="12"
-       data-exam="annual"
-       data-board="UP Board"
-       data-year="2027"
-       data-subject="Hindi">
-    <h3>Class 12 – Hindi</h3>
-    <p>
-      बोर्ड: UP Board | Board: UP Board<br>
-      परीक्षा: वार्षिक परीक्षा | Annual Exam<br>
-      वर्ष: 2027 | Year: 2027<br>
-      विषय: हिन्दी | Subject: Hindi<br>
-      सामग्री: संपूर्ण हल | Complete Solutions
-    </p>
-    <a class="btn btn-gold" href="pdf/class-12-hindi-annual-2027-solutions.pdf" target="_blank">📖 View PDF</a>
-    <a class="btn btn-outline" href="pdf/class-12-hindi-annual-2027-solutions.pdf" download>⬇ Download PDF</a>
-  </div>
+    buildCards();
 
-  <!-- Class 12: Half-Yearly -->
-  <div class="paper-card"
-       data-class="12"
-       data-exam="half-yearly"
-       data-board="UP Board"
-       data-year="2027"
-       data-subject="Hindi">
-    <h3>Class 12 – Hindi</h3>
-    <p>
-      बोर्ड: UP Board | Board: UP Board<br>
-      परीक्षा: अर्धवार्षिक परीक्षा | Half-Yearly Exam<br>
-      वर्ष: 2027 | Year: 2027<br>
-      विषय: हिन्दी | Subject: Hindi<br>
-      सामग्री: संपूर्ण हल | Complete Solutions
-    </p>
-    <a class="btn btn-gold" href="pdf/class-12-hindi-half-yearly-2027-solutions.pdf" target="_blank">📖 View PDF</a>
-    <a class="btn btn-outline" href="pdf/class-12-hindi-half-yearly-2027-solutions.pdf" download>⬇ Download PDF</a>
-  </div>
+    let selectedClass = "all";
+    let selectedExam = "all";
+    let selectedSubject = "all";
 
-</div>
+    const classButtons = document.querySelectorAll("[data-filter-class]");
+    const examButtons = document.querySelectorAll("[data-filter-exam]");
+    const subjectButtons = document.querySelectorAll("[data-filter-subject]");
+    const cards = document.querySelectorAll(".paper-card");
+    const noResults = document.getElementById("noResults");
 
-<!-- Filter CSS -->
-<style>
-  .filter-bar {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-  .filter-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .filter-group span {
-    font-weight: bold;
-    margin-right: 4px;
-  }
-  .filter-btn {
-    padding: 8px 14px;
-    border: 1px solid #d4af37;
-    background: transparent;
-    color: inherit;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-  }
-  .filter-btn.active {
-    background: #d4af37;
-    color: #000;
-    font-weight: bold;
-  }
-  .papers-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-  }
-  .paper-card.hidden {
-    display: none;
-  }
-</style>
+    function applyFilters() {
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const matchClass = selectedClass === "all" || card.dataset.class === selectedClass;
+        const matchExam = selectedExam === "all" || card.dataset.exam === selectedExam;
+        const matchSubject = selectedSubject === "all" || card.dataset.subject === selectedSubject;
+        const show = matchClass && matchExam && matchSubject;
+        card.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      });
+      noResults.style.display = visibleCount === 0 ? "block" : "none";
+    }
 
-<!-- Filter JavaScript -->
-<script>
-  let selectedClass = 'all';
-  let selectedExam = 'all';
-
-  const classButtons = document.querySelectorAll('[data-filter-class]');
-  const examButtons = document.querySelectorAll('[data-filter-exam]');
-  const cards = document.querySelectorAll('.paper-card');
-
-  function applyFilters() {
-    cards.forEach(card => {
-      const matchClass = selectedClass === 'all' || card.dataset.class === selectedClass;
-      const matchExam = selectedExam === 'all' || card.dataset.exam === selectedExam;
-      card.classList.toggle('hidden', !(matchClass && matchExam));
+    classButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        classButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedClass = btn.dataset.filterClass;
+        applyFilters();
+      });
     });
-  }
 
-  classButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      classButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectedClass = btn.dataset.filterClass;
-      applyFilters();
+    examButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        examButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedExam = btn.dataset.filterExam;
+        applyFilters();
+      });
     });
-  });
 
-  examButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      examButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectedExam = btn.dataset.filterExam;
-      applyFilters();
+    subjectButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        subjectButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSubject = btn.dataset.filterSubject;
+        applyFilters();
+      });
     });
-  });
-</script>
+  </script>
+</body>
+</html>
