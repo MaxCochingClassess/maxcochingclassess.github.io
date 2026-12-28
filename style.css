@@ -1010,3 +1010,43 @@ footer{border-top:1px solid #211e17;padding:25px 0;color:#77736a;font-size:11px}
     background:#ffd75a;
     transform:translateY(-2px);
 }                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  }
+/* Mobile View (768px se chhoti screen ke liye) */
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Header / Navbar ko wrap karein */
+  header, nav {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  /* 2-column ya 4-column grid/flex sections ko 1 column karein */
+  .hero,
+  .about-grid,
+  .courses-grid,
+  .grid {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  /* Images ko screen ke andar fit karein */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Heading size phone ke hisaab se adjust karein */
+  h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}
